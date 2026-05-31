@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Travel Recommendation</title>
 
   <style>
@@ -18,7 +19,7 @@
       color: #222;
     }
 
-    nav {
+    .navbar {
       background-color: #0f172a;
       color: white;
       padding: 15px 30px;
@@ -37,14 +38,19 @@
       font-weight: bold;
     }
 
-    .nav-links a {
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-menu a {
       color: white;
       text-decoration: none;
-      margin: 0 12px;
       font-weight: bold;
     }
 
-    .nav-links a:hover {
+    .nav-menu a:hover {
       color: #38bdf8;
     }
 
@@ -52,13 +58,19 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-area label {
+      font-weight: bold;
+      color: white;
     }
 
     .search-area input {
       padding: 9px;
       border: none;
       border-radius: 5px;
-      width: 250px;
+      width: 260px;
     }
 
     .search-area button {
@@ -83,7 +95,7 @@
       min-height: 85vh;
       background:
         linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
       background-size: cover;
       background-position: center;
       color: white;
@@ -138,6 +150,12 @@
       font-size: 34px;
     }
 
+    section h3 {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      color: #1e3a8a;
+    }
+
     .results {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -153,6 +171,7 @@
     }
 
     .result-card img {
+      display: block;
       width: 100%;
       height: 220px;
       object-fit: cover;
@@ -161,6 +180,7 @@
     .result-card h3 {
       padding: 15px;
       color: #1e3a8a;
+      margin: 0;
     }
 
     .result-card p {
@@ -170,13 +190,13 @@
 
     .about-text {
       line-height: 1.7;
-      max-width: 900px;
-      margin-bottom: 25px;
+      max-width: 950px;
+      margin-bottom: 20px;
     }
 
     .team {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
       margin-top: 25px;
     }
@@ -191,6 +211,7 @@
     .member h3 {
       color: #1e3a8a;
       margin-bottom: 8px;
+      margin-top: 0;
     }
 
     form {
@@ -199,6 +220,13 @@
       padding: 28px;
       border-radius: 10px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      margin-top: 20px;
+    }
+
+    form label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
     }
 
     form input,
@@ -229,13 +257,18 @@
     }
 
     @media (max-width: 768px) {
-      nav {
+      .navbar {
         flex-direction: column;
         align-items: flex-start;
       }
 
+      .nav-menu {
+        flex-direction: column;
+        gap: 10px;
+      }
+
       .search-area {
-        flex-wrap: wrap;
+        width: 100%;
       }
 
       .search-area input {
@@ -259,25 +292,32 @@
 
 <body>
 
-  <nav>
+  <nav class="navbar">
     <div class="logo">TravelBloom</div>
 
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact Us</a>
-    </div>
+    <ul class="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
 
     <div class="search-area">
-      <input type="text" id="searchInput" placeholder="Enter beach, temple, or country" />
-      <button id="searchBtn">Search</button>
-      <button id="clearBtn">Clear</button>
+      <label for="searchInput">Search bar input box:</label>
+      <input
+        type="text"
+        id="searchInput"
+        name="searchInput"
+        placeholder="Enter beach, temple, or country"
+      />
+      <button id="searchBtn" type="button">Search</button>
+      <button id="clearBtn" type="button">Clear</button>
     </div>
   </nav>
 
   <section id="home" class="hero">
     <div class="hero-content">
       <h1>Explore Dream Destinations</h1>
+
       <p>
         Discover amazing beaches, temples, and countries around the world.
         TravelBloom helps you explore new cultures, beautiful places,
@@ -296,7 +336,9 @@
 
   <section id="recommendations">
     <h2>Recommendations</h2>
-    <p>Search for beach, temple, or country to see travel recommendations.</p>
+    <p>
+      Search for beach, temple, or country to see travel recommendations.
+    </p>
 
     <div id="results" class="results"></div>
   </section>
@@ -305,26 +347,47 @@
     <h2>About Us</h2>
 
     <p class="about-text">
-      TravelBloom is a travel recommendation platform created to help users
-      discover exciting destinations around the world. Our mission is to make
-      travel planning easier by recommending beautiful beaches, historical
-      temples, and amazing countries based on user interests.
+      TravelBloom is a travel recommendation company that helps users discover
+      exciting destinations around the world. Our platform provides travel
+      suggestions for beaches, temples, and countries, making travel planning
+      easier, faster, and more enjoyable.
     </p>
+
+    <h3>Company Information</h3>
+    <p class="about-text">
+      Our mission is to guide travelers toward beautiful cultural, historical,
+      and natural destinations. We focus on simple navigation, clear destination
+      descriptions, and useful recommendations based on the user's search.
+    </p>
+
+    <h3>Team Members and Instructions</h3>
 
     <div class="team">
       <div class="member">
         <h3>Salim Bachnou</h3>
-        <p>Project Developer</p>
+        <p><strong>Role:</strong> Project Developer</p>
+        <p>
+          <strong>Guidance:</strong> Builds the website structure, navigation bar,
+          search feature, and recommendation results.
+        </p>
       </div>
 
       <div class="member">
         <h3>Travel Expert</h3>
-        <p>Destination Advisor</p>
+        <p><strong>Role:</strong> Destination Advisor</p>
+        <p>
+          <strong>Guidance:</strong> Reviews destinations and provides clear
+          travel descriptions for users.
+        </p>
       </div>
 
       <div class="member">
         <h3>Support Team</h3>
-        <p>Customer Support</p>
+        <p><strong>Role:</strong> Customer Support</p>
+        <p>
+          <strong>Guidance:</strong> Helps users contact the company and answers
+          travel-related questions.
+        </p>
       </div>
     </div>
   </section>
@@ -332,10 +395,42 @@
   <section id="contact">
     <h2>Contact Us</h2>
 
-    <form>
-      <input type="text" placeholder="Enter your name" required />
-      <input type="email" placeholder="Enter your email" required />
-      <textarea rows="6" placeholder="Write your message" required></textarea>
+    <p>
+      Contact information: You can reach TravelBloom through this contact form
+      or by email.
+    </p>
+
+    <p><strong>Email:</strong> contact@travelbloom.com</p>
+    <p><strong>Phone:</strong> +212 600 000 000</p>
+
+    <form action="mailto:contact@travelbloom.com" method="post" enctype="text/plain">
+      <label for="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Enter your name"
+        required
+      />
+
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter your email"
+        required
+      />
+
+      <label for="message">Message</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        placeholder="Write your message"
+        required
+      ></textarea>
+
       <button type="submit">Submit</button>
     </form>
   </section>
